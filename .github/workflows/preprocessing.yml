@@ -7,6 +7,9 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   preprocessing:
 
@@ -41,7 +44,6 @@ jobs:
           git diff --staged --quiet || git commit -m "Auto update preprocessing dataset"
 
       - name: Push Changes
-        uses: ad-m/github-push-action@master
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: main
+            commit_message: Auto update preprocessing dataset
